@@ -1,15 +1,18 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from 'next'
+import localFont from 'next/font/local'
+import { Manrope, DM_Sans } from 'next/font/google'
+import { ClerkProvider } from '@clerk/nextjs'
 
-import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import './globals.css'
+import { ThemeProvider } from '@/components/themes'
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+const manrope = DM_Sans({ subsets: ['latin'] })
+
+export const metadata: Metadata = {
+  title: 'Opal',
+  description: 'Share AI powered videos with your friends.',
+}
 
 export default function RootLayout({
   children,
@@ -17,14 +20,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
-    >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="en" suppressHydrationWarning>
+        <body className={`${manrope.className} bg-[#171717]`}>
+         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange >
+            {children}
+          </ThemeProvider>
+        </body>
+      </html>
+    </ClerkProvider>
   )
 }
